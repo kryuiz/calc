@@ -1,0 +1,1278 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>PAC-CALC 99 // Мульти-тема калькулятор</title>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-color: #050510;
+    --bg-pattern: radial-gradient(#2121DE 1px, transparent 1px), radial-gradient(rgba(255, 255, 0, 0.2) 1px, transparent 1px);
+    --bg-size: 32px 32px;
+    --panel-bg: #000000;
+    --border-color: #2121DE;
+    --border-radius: 12px;
+    --shadow: 0 0 25px #2121DE, inset 0 0 15px #2121DE;
+    --accent: #FFFF00;
+    --accent-2: #00FFFF;
+    --danger: #FF0000;
+    --func-color: #FFB8FF;
+    --screen-bg: #021102;
+    --screen-text: #00FF00;
+    --btn-bg: #1a1a2e;
+    --btn-hover: #25254d;
+    --btn-text: #FFFFFF;
+    --btn-border: #2121DE;
+    --btn-shadow: 3px 3px 0 #0b0b6e;
+    --font-ui: 'Press Start 2P', monospace;
+    --font-disp: 'VT323', monospace;
+    --graph-bg: #000814;
+    --graph-grid: rgba(33, 33, 222, 0.35);
+    --graph-axis: #00FFFF;
+    --graph-zero: #FF3B30;
+    --crt-opacity: 0.25;
+    --marquee-display: block;
+    --pacman-display: block;
+  }
+
+  /* Обычный светлый дизайн */
+  body[data-theme="classic"] {
+    --bg-color: #eef2f7;
+    --bg-pattern: none;
+    --panel-bg: #ffffff;
+    --border-color: #cbd5e1;
+    --border-radius: 18px;
+    --shadow: 0 16px 40px rgba(15, 23, 42, 0.12);
+    --accent: #2563eb;
+    --accent-2: #0284c7;
+    --danger: #dc2626;
+    --func-color: #4f46e5;
+    --screen-bg: #f8fafc;
+    --screen-text: #0f172a;
+    --btn-bg: #f1f5f9;
+    --btn-hover: #e2e8f0;
+    --btn-text: #0f172a;
+    --btn-border: #cbd5e1;
+    --btn-shadow: none;
+    --font-ui: 'Inter', system-ui, sans-serif;
+    --font-disp: 'Inter', system-ui, sans-serif;
+    --graph-bg: #ffffff;
+    --graph-grid: rgba(148, 163, 184, 0.35);
+    --graph-axis: #334155;
+    --graph-zero: #dc2626;
+    --crt-opacity: 0;
+    --marquee-display: none;
+    --pacman-display: none;
+  }
+
+  /* Обычный тёмный дизайн */
+  body[data-theme="dark"] {
+    --bg-color: #0f172a;
+    --bg-pattern: none;
+    --panel-bg: #1e293b;
+    --border-color: #334155;
+    --border-radius: 18px;
+    --shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+    --accent: #3b82f6;
+    --accent-2: #38bdf8;
+    --danger: #ef4444;
+    --func-color: #a5b4fc;
+    --screen-bg: #0b1120;
+    --screen-text: #f8fafc;
+    --btn-bg: #273549;
+    --btn-hover: #334155;
+    --btn-text: #f1f5f9;
+    --btn-border: #334155;
+    --btn-shadow: none;
+    --font-ui: 'Inter', system-ui, sans-serif;
+    --font-disp: 'Inter', system-ui, sans-serif;
+    --graph-bg: #0b1120;
+    --graph-grid: rgba(148, 163, 184, 0.16);
+    --graph-axis: #cbd5e1;
+    --graph-zero: #f87171;
+    --crt-opacity: 0;
+    --marquee-display: none;
+    --pacman-display: none;
+  }
+
+  /* Windows 98 */
+  body[data-theme="win98"] {
+    --bg-color: #008080;
+    --bg-pattern: none;
+    --panel-bg: #c0c0c0;
+    --border-color: #dfdfdf;
+    --border-radius: 0px;
+    --shadow: inset 2px 2px 0 #ffffff, inset -2px -2px 0 #404040, 6px 6px 0 rgba(0,0,0,0.35);
+    --accent: #000080;
+    --accent-2: #000080;
+    --danger: #800000;
+    --func-color: #000080;
+    --screen-bg: #ffffff;
+    --screen-text: #000000;
+    --btn-bg: #c0c0c0;
+    --btn-hover: #d4d4d4;
+    --btn-text: #000000;
+    --btn-border: #808080;
+    --btn-shadow: inset 1.5px 1.5px 0 #fff, inset -1.5px -1.5px 0 #404040;
+    --font-ui: 'Inter', Tahoma, sans-serif;
+    --font-disp: 'VT323', monospace;
+    --graph-bg: #ffffff;
+    --graph-grid: rgba(0, 0, 0, 0.14);
+    --graph-axis: #000000;
+    --graph-zero: #c00000;
+    --crt-opacity: 0;
+    --marquee-display: none;
+    --pacman-display: none;
+  }
+
+  /* Matrix */
+  body[data-theme="matrix"] {
+    --bg-color: #030a04;
+    --bg-pattern: radial-gradient(rgba(0, 255, 65, 0.14) 1px, transparent 1px);
+    --bg-size: 24px 24px;
+    --panel-bg: #051207;
+    --border-color: #00ff41;
+    --border-radius: 6px;
+    --shadow: 0 0 24px rgba(0, 255, 65, 0.25);
+    --accent: #00ff41;
+    --accent-2: #7dff9e;
+    --danger: #ff3b3b;
+    --func-color: #5cf584;
+    --screen-bg: #010702;
+    --screen-text: #00ff41;
+    --btn-bg: #091d0d;
+    --btn-hover: #113318;
+    --btn-text: #9effb8;
+    --btn-border: #1e7a34;
+    --btn-shadow: none;
+    --font-ui: 'VT323', monospace;
+    --font-disp: 'VT323', monospace;
+    --graph-bg: #010802;
+    --graph-grid: rgba(0, 255, 65, 0.18);
+    --graph-axis: #7dff9e;
+    --graph-zero: #ff5555;
+    --crt-opacity: 0.18;
+    --marquee-display: none;
+    --pacman-display: none;
+  }
+
+  * {
+    box-sizing: border-box;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 16px 12px;
+    background-color: var(--bg-color);
+    background-image: var(--bg-pattern);
+    background-size: var(--bg-size);
+    color: var(--btn-text);
+    font-family: var(--font-ui);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    transition: background 0.25s ease, color 0.25s ease;
+  }
+
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, var(--crt-opacity)) 50%);
+    background-size: 100% 4px;
+    pointer-events: none;
+    z-index: 999;
+  }
+
+  .marquee-wrap {
+    display: var(--marquee-display);
+    width: 100%;
+    max-width: 660px;
+    background: #000;
+    border: 2px solid var(--accent);
+    color: var(--accent);
+    font-size: 10px;
+    padding: 6px 0;
+    margin-bottom: 12px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-text {
+    display: inline-block;
+    padding-left: 100%;
+    animation: marquee 14s linear infinite;
+  }
+  @keyframes marquee {
+    0% { transform: translate(0, 0); }
+    100% { transform: translate(-100%, 0); }
+  }
+
+  .cabinet {
+    width: 100%;
+    max-width: 660px;
+    background: var(--panel-bg);
+    border: 2px solid var(--border-color);
+    border-radius: var(--border-radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .title {
+    font-size: 14px;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+
+  .pacman-icon {
+    display: var(--pacman-display);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: #FFFF00;
+    clip-path: polygon(100% 72%, 50% 50%, 100% 28%, 100% 0, 0 0, 0 100%, 100% 100%);
+    animation: chomp 0.35s infinite alternate;
+  }
+  @keyframes chomp {
+    to { clip-path: polygon(100% 54%, 50% 50%, 100% 46%, 100% 0, 0 0, 0 100%, 100% 100%); }
+  }
+
+  .theme-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .theme-btn {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    font-family: var(--font-ui);
+    font-size: 9px;
+    padding: 6px 8px;
+    cursor: pointer;
+  }
+  .theme-btn.active {
+    background: var(--accent);
+    color: var(--panel-bg);
+    font-weight: 700;
+  }
+  body[data-theme="classic"] .theme-btn.active,
+  body[data-theme="dark"] .theme-btn.active,
+  body[data-theme="win98"] .theme-btn.active {
+    color: #ffffff;
+  }
+
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 6px;
+    margin-bottom: 14px;
+  }
+  .tab-btn {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    font-family: var(--font-ui);
+    font-size: 10px;
+    padding: 10px 4px;
+    cursor: pointer;
+    font-weight: 600;
+    text-align: center;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    color: var(--panel-bg);
+  }
+  body[data-theme="classic"] .tab-btn.active,
+  body[data-theme="dark"] .tab-btn.active,
+  body[data-theme="win98"] .tab-btn.active {
+    color: #ffffff;
+  }
+
+  .screen-wrap {
+    background: var(--screen-bg);
+    border: 2px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  .expr-line {
+    font-family: var(--font-disp);
+    font-size: 18px;
+    color: var(--screen-text);
+    opacity: 0.65;
+    min-height: 22px;
+    text-align: right;
+    word-break: break-all;
+  }
+  .main-display {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--screen-text);
+    font-family: var(--font-disp);
+    font-size: 40px;
+    text-align: right;
+    outline: none;
+  }
+
+  .mode-panel { display: none; }
+  .mode-panel.active { display: block; }
+
+  .grid { display: grid; gap: 8px; }
+  .grid-4 { grid-template-columns: repeat(4, 1fr); }
+  .grid-5 { grid-template-columns: repeat(5, 1fr); }
+
+  button.calc-btn {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--btn-border);
+    border-radius: calc(var(--border-radius) / 2);
+    box-shadow: var(--btn-shadow);
+    font-family: var(--font-ui);
+    font-size: 12px;
+    padding: 14px 4px;
+    min-height: 46px;
+    cursor: pointer;
+    transition: background 0.1s, transform 0.05s;
+  }
+  button.calc-btn:hover { background: var(--btn-hover); }
+  button.calc-btn:active { transform: translateY(1px); }
+
+  .btn-op { color: var(--accent-2) !important; font-weight: 700; }
+  .btn-func { color: var(--func-color) !important; font-size: 10px !important; }
+  .btn-clear { background: var(--danger) !important; color: #fff !important; }
+  .btn-eq { background: var(--accent) !important; color: #000 !important; font-weight: 700; }
+  body[data-theme="classic"] .btn-eq,
+  body[data-theme="dark"] .btn-eq,
+  body[data-theme="win98"] .btn-eq { color: #fff !important; }
+  .btn-disabled { opacity: 0.25; pointer-events: none; }
+
+  /* Переключатель DEG / RAD */
+  .sci-topbar {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 8px;
+  }
+  .angle-btn {
+    background: var(--btn-bg);
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    padding: 6px 12px;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Графический режим */
+  .fn-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .fn-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .fn-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.5);
+  }
+  .fn-label {
+    font-family: var(--font-disp);
+    font-size: 20px;
+    color: var(--btn-text);
+    white-space: nowrap;
+  }
+  .graph-input {
+    flex: 1;
+    min-width: 0;
+    user-select: text;
+    background: var(--screen-bg);
+    color: var(--screen-text);
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    font-family: var(--font-disp);
+    font-size: 22px;
+    padding: 6px 10px;
+    outline: none;
+  }
+  .fn-remove {
+    background: var(--danger);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    width: 32px;
+    height: 36px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+  .graph-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+    font-size: 11px;
+  }
+  .zoom-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+  .mini-btn {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    padding: 7px 10px;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    cursor: pointer;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+  }
+  canvas#graphCanvas {
+    width: 100%;
+    height: 340px;
+    background: var(--graph-bg);
+    border: 2px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    display: block;
+    cursor: grab;
+    touch-action: none;
+  }
+  canvas#graphCanvas:active { cursor: grabbing; }
+
+  .graph-info {
+    margin-top: 8px;
+    padding: 10px;
+    background: var(--screen-bg);
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    font-family: var(--font-disp);
+    font-size: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--screen-text);
+  }
+  .info-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    align-items: center;
+  }
+  .zeros-badge { color: var(--graph-zero); font-weight: 700; }
+  .inter-badge { color: var(--accent); font-weight: 700; }
+
+  .graph-presets {
+    margin-top: 8px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    font-size: 10px;
+  }
+
+  /* Программистский режим */
+  .bases-display {
+    background: var(--screen-bg);
+    border: 1px solid var(--border-color);
+    border-radius: calc(var(--border-radius) / 2);
+    padding: 8px;
+    margin-bottom: 10px;
+    font-family: var(--font-disp);
+    font-size: 20px;
+    color: var(--screen-text);
+  }
+  .base-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 8px;
+    cursor: pointer;
+    border-radius: 4px;
+    word-break: break-all;
+    gap: 8px;
+  }
+  .base-row.active-base {
+    background: var(--accent);
+    color: var(--panel-bg);
+    font-weight: 700;
+  }
+  body[data-theme="classic"] .base-row.active-base,
+  body[data-theme="dark"] .base-row.active-base,
+  body[data-theme="win98"] .base-row.active-base { color: #fff; }
+
+  /* Адаптив под мобильные */
+  @media (max-width: 520px) {
+    body { padding: 8px 6px; }
+    .cabinet { padding: 12px 10px; }
+    .header { flex-direction: column; align-items: flex-start; gap: 8px; }
+    .title { font-size: 12px; }
+    .theme-btn { font-size: 8px; padding: 6px 7px; }
+    .tab-btn { font-size: 8.5px; padding: 10px 2px; }
+    .main-display { font-size: 32px; }
+    .grid { gap: 5px; }
+    button.calc-btn {
+      font-size: 11px;
+      padding: 12px 2px;
+      min-height: 44px;
+    }
+    .btn-func { font-size: 9px !important; }
+    .graph-input { font-size: 20px; padding: 6px 8px; }
+    canvas#graphCanvas { height: 280px; }
+    .mini-btn { font-size: 9px; padding: 7px 8px; }
+    .graph-info { font-size: 17px; }
+  }
+</style>
+</head>
+<body data-theme="pacman">
+
+  <div class="marquee-wrap">
+    <div class="marquee-text">★ PAC-CALC 99 ★ DEG / RAD MODE ★ MULTI-GRAPH ★ DARK THEME ★ MOBILE READY ★</div>
+  </div>
+
+  <div class="cabinet">
+    <div class="header">
+      <div class="title">
+        <div class="pacman-icon"></div>
+        <span>CALC // 99</span>
+      </div>
+      <div class="theme-bar" id="themeBar">
+        <button class="theme-btn active" data-theme="pacman">Pac-Man</button>
+        <button class="theme-btn" data-theme="classic">Светлая</button>
+        <button class="theme-btn" data-theme="dark">Тёмная</button>
+        <button class="theme-btn" data-theme="win98">Win 98</button>
+        <button class="theme-btn" data-theme="matrix">Matrix</button>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchMode('basic', this)">Базовый</button>
+      <button class="tab-btn" onclick="switchMode('sci', this)">Научный</button>
+      <button class="tab-btn" onclick="switchMode('graph', this)">График</button>
+      <button class="tab-btn" onclick="switchMode('prog', this)">Прогр.</button>
+    </div>
+
+    <div class="screen-wrap" id="screenWrap">
+      <div class="expr-line" id="exprLine">&nbsp;</div>
+      <input type="text" class="main-display" id="display" value="0" readonly>
+    </div>
+
+    <!-- Базовый -->
+    <div id="mode-basic" class="mode-panel active">
+      <div class="grid grid-4">
+        <button class="calc-btn btn-clear" onclick="clearAll()">C</button>
+        <button class="calc-btn btn-clear" onclick="backspace()">DEL</button>
+        <button class="calc-btn btn-op" onclick="append('%')">%</button>
+        <button class="calc-btn btn-op" onclick="append('/')">÷</button>
+        <button class="calc-btn" onclick="append('7')">7</button>
+        <button class="calc-btn" onclick="append('8')">8</button>
+        <button class="calc-btn" onclick="append('9')">9</button>
+        <button class="calc-btn btn-op" onclick="append('*')">×</button>
+        <button class="calc-btn" onclick="append('4')">4</button>
+        <button class="calc-btn" onclick="append('5')">5</button>
+        <button class="calc-btn" onclick="append('6')">6</button>
+        <button class="calc-btn btn-op" onclick="append('-')">-</button>
+        <button class="calc-btn" onclick="append('1')">1</button>
+        <button class="calc-btn" onclick="append('2')">2</button>
+        <button class="calc-btn" onclick="append('3')">3</button>
+        <button class="calc-btn btn-op" onclick="append('+')">+</button>
+        <button class="calc-btn" onclick="toggleSign()">±</button>
+        <button class="calc-btn" onclick="append('0')">0</button>
+        <button class="calc-btn" onclick="append('.')">.</button>
+        <button class="calc-btn btn-eq" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <!-- Научный -->
+    <div id="mode-sci" class="mode-panel">
+      <div class="sci-topbar">
+        <button class="angle-btn" id="angleBtnSci" onclick="toggleAngleMode()">Режим: DEG (градусы)</button>
+      </div>
+      <div class="grid grid-5">
+        <button class="calc-btn btn-func" onclick="append('sin(')">sin</button>
+        <button class="calc-btn btn-func" onclick="append('cos(')">cos</button>
+        <button class="calc-btn btn-func" onclick="append('tan(')">tan</button>
+        <button class="calc-btn btn-func" onclick="append('π')">π</button>
+        <button class="calc-btn btn-func" onclick="append('e')">e</button>
+        <button class="calc-btn btn-func" onclick="append('log(')">log</button>
+        <button class="calc-btn btn-func" onclick="append('ln(')">ln</button>
+        <button class="calc-btn btn-func" onclick="append('sqrt(')">√</button>
+        <button class="calc-btn btn-func" onclick="append('^')">x^y</button>
+        <button class="calc-btn btn-func" onclick="append('!')">n!</button>
+        <button class="calc-btn btn-op" onclick="append('(')">(</button>
+        <button class="calc-btn btn-op" onclick="append(')')">)</button>
+        <button class="calc-btn btn-clear" onclick="clearAll()">C</button>
+        <button class="calc-btn btn-clear" onclick="backspace()">DEL</button>
+        <button class="calc-btn btn-op" onclick="append('/')">÷</button>
+        <button class="calc-btn" onclick="append('7')">7</button>
+        <button class="calc-btn" onclick="append('8')">8</button>
+        <button class="calc-btn" onclick="append('9')">9</button>
+        <button class="calc-btn btn-op" onclick="append('%')">%</button>
+        <button class="calc-btn btn-op" onclick="append('*')">×</button>
+        <button class="calc-btn" onclick="append('4')">4</button>
+        <button class="calc-btn" onclick="append('5')">5</button>
+        <button class="calc-btn" onclick="append('6')">6</button>
+        <button class="calc-btn btn-func" onclick="append('^2')">x²</button>
+        <button class="calc-btn btn-op" onclick="append('-')">-</button>
+        <button class="calc-btn" onclick="append('1')">1</button>
+        <button class="calc-btn" onclick="append('2')">2</button>
+        <button class="calc-btn" onclick="append('3')">3</button>
+        <button class="calc-btn btn-func" onclick="append('1/(')">1/x</button>
+        <button class="calc-btn btn-op" onclick="append('+')">+</button>
+        <button class="calc-btn" onclick="toggleSign()">±</button>
+        <button class="calc-btn" onclick="append('0')">0</button>
+        <button class="calc-btn" onclick="append('.')">.</button>
+        <button class="calc-btn btn-eq" style="grid-column: span 2;" onclick="calculate()">=</button>
+      </div>
+    </div>
+
+    <!-- Графический -->
+    <div id="mode-graph" class="mode-panel">
+      <div class="fn-list" id="fnList"></div>
+      <div class="graph-toolbar">
+        <div class="zoom-group">
+          <button class="mini-btn" onclick="addFunction('')">+ График</button>
+          <button class="mini-btn" onclick="zoomGraph(1.3)">+</button>
+          <button class="mini-btn" onclick="zoomGraph(1/1.3)">-</button>
+          <button class="mini-btn" onclick="resetGraph()">Сброс</button>
+          <button class="angle-btn" id="angleBtnGraph" onclick="toggleAngleMode()">DEG</button>
+        </div>
+        <span id="scaleLabel">45 px/ед.</span>
+      </div>
+      <div class="canvas-wrap">
+        <canvas id="graphCanvas"></canvas>
+      </div>
+      <div class="graph-info">
+        <div class="info-row" id="hoverCoord">Наведи или коснись графика, чтобы увидеть координаты</div>
+        <div class="info-row">
+          <span class="zeros-badge" id="zerosList">Нули: —</span>
+          <span class="inter-badge" id="interList">Пересечения: —</span>
+        </div>
+      </div>
+      <div class="graph-presets">
+        <span>Пресеты:</span>
+        <button class="mini-btn" onclick="loadPreset(['x^2 - 4', 'x + 2'])">Парабола + прямая</button>
+        <button class="mini-btn" onclick="loadPreset(['sin(x)', 'cos(x)'])">sin и cos</button>
+        <button class="mini-btn" onclick="loadPreset(['x^3 - 3*x', '0.5*x'])">x³-3x и 0.5x</button>
+      </div>
+    </div>
+
+    <!-- Программистский -->
+    <div id="mode-prog" class="mode-panel">
+      <div class="bases-display">
+        <div class="base-row" id="row-16" onclick="setProgBase(16)"><span>HEX</span><span id="val-hex">0</span></div>
+        <div class="base-row active-base" id="row-10" onclick="setProgBase(10)"><span>DEC</span><span id="val-dec">0</span></div>
+        <div class="base-row" id="row-8" onclick="setProgBase(8)"><span>OCT</span><span id="val-oct">0</span></div>
+        <div class="base-row" id="row-2" onclick="setProgBase(2)"><span>BIN</span><span id="val-bin">0</span></div>
+      </div>
+      <div class="grid grid-5" id="progKeypad">
+        <button class="calc-btn btn-func" data-digit="10" onclick="progAppend('A')">A</button>
+        <button class="calc-btn btn-func" data-digit="11" onclick="progAppend('B')">B</button>
+        <button class="calc-btn btn-func" data-digit="12" onclick="progAppend('C')">C</button>
+        <button class="calc-btn btn-clear" onclick="progClear()">CLR</button>
+        <button class="calc-btn btn-clear" onclick="progBackspace()">DEL</button>
+        <button class="calc-btn btn-func" data-digit="13" onclick="progAppend('D')">D</button>
+        <button class="calc-btn btn-func" data-digit="14" onclick="progAppend('E')">E</button>
+        <button class="calc-btn btn-func" data-digit="15" onclick="progAppend('F')">F</button>
+        <button class="calc-btn btn-op" onclick="progBitOp('AND')">AND</button>
+        <button class="calc-btn btn-op" onclick="progBitOp('OR')">OR</button>
+        <button class="calc-btn" data-digit="7" onclick="progAppend('7')">7</button>
+        <button class="calc-btn" data-digit="8" onclick="progAppend('8')">8</button>
+        <button class="calc-btn" data-digit="9" onclick="progAppend('9')">9</button>
+        <button class="calc-btn btn-op" onclick="progBitOp('XOR')">XOR</button>
+        <button class="calc-btn btn-op" onclick="progBitOp('NOT')">NOT</button>
+        <button class="calc-btn" data-digit="4" onclick="progAppend('4')">4</button>
+        <button class="calc-btn" data-digit="5" onclick="progAppend('5')">5</button>
+        <button class="calc-btn" data-digit="6" onclick="progAppend('6')">6</button>
+        <button class="calc-btn btn-op" onclick="progBitOp('<<')">&lt;&lt;</button>
+        <button class="calc-btn btn-op" onclick="progBitOp('>>')">&gt;&gt;</button>
+        <button class="calc-btn" data-digit="1" onclick="progAppend('1')">1</button>
+        <button class="calc-btn" data-digit="2" onclick="progAppend('2')">2</button>
+        <button class="calc-btn" data-digit="3" onclick="progAppend('3')">3</button>
+        <button class="calc-btn" data-digit="0" onclick="progAppend('0')">0</button>
+        <button class="calc-btn btn-eq" onclick="progEval()">=</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  let currentMode = 'basic', expr = '';
+  let angleMode = 'DEG'; // 'DEG' или 'RAD'
+  let progBase = 10, progValue = 0, progPendingOp = null, progStoredVal = null, progResetNext = false;
+
+  const FN_COLORS = ['#FFFF00', '#00FFFF', '#FF5EFF', '#00FF66', '#FF9F1C', '#FF4D6D'];
+  const FN_COLORS_LIGHT = ['#2563eb', '#dc2626', '#16a34a', '#9333ea', '#ea580c', '#0891b2'];
+
+  let functions = [
+    { id: 1, expr: 'x^2 - 4' },
+    { id: 2, expr: 'x + 2' }
+  ];
+  let nextFnId = 3;
+
+  let graphScale = 45;
+  let graphOffsetX = 0;
+  let graphOffsetY = 0;
+  let isDragging = false, dragStartX = 0, dragStartY = 0, startOffX = 0, startOffY = 0;
+  let hoverPoint = null;
+  let lastPinchDist = null;
+
+  const displayEl = document.getElementById('display');
+  const exprLineEl = document.getElementById('exprLine');
+  const screenWrapEl = document.getElementById('screenWrap');
+  const canvas = document.getElementById('graphCanvas');
+  const ctx = canvas.getContext('2d');
+
+  // Тригонометрические обёртки с учётом DEG / RAD
+  function trigSin(x) { return Math.sin(angleMode === 'DEG' ? x * Math.PI / 180 : x); }
+  function trigCos(x) { return Math.cos(angleMode === 'DEG' ? x * Math.PI / 180 : x); }
+  function trigTan(x) { return Math.tan(angleMode === 'DEG' ? x * Math.PI / 180 : x); }
+
+  function toggleAngleMode() {
+    angleMode = angleMode === 'DEG' ? 'RAD' : 'DEG';
+    document.getElementById('angleBtnSci').textContent =
+      angleMode === 'DEG' ? 'Режим: DEG (градусы)' : 'Режим: RAD (радианы)';
+    document.getElementById('angleBtnGraph').textContent = angleMode;
+    if (currentMode === 'graph') drawGraph();
+  }
+
+  // Переключение тем
+  document.querySelectorAll('.theme-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.body.setAttribute('data-theme', btn.dataset.theme);
+      document.querySelectorAll('.theme-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderFnList();
+      if (currentMode === 'graph') drawGraph();
+    });
+  });
+
+  function getFnColor(index) {
+    const t = document.body.getAttribute('data-theme');
+    const palette = (t === 'classic' || t === 'win98') ? FN_COLORS_LIGHT : FN_COLORS;
+    return palette[index % palette.length];
+  }
+
+  function switchMode(mode, btn) {
+    currentMode = mode;
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    document.querySelectorAll('.mode-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('mode-' + mode).classList.add('active');
+
+    if (mode === 'graph') {
+      screenWrapEl.style.display = 'none';
+      resizeCanvas();
+      renderFnList();
+      drawGraph();
+    } else if (mode === 'prog') {
+      screenWrapEl.style.display = 'block';
+      updateProgUI();
+    } else {
+      screenWrapEl.style.display = 'block';
+      displayEl.value = expr || '0';
+      exprLineEl.innerHTML = '&nbsp;';
+    }
+  }
+
+  function factorial(n) {
+    if (n < 0 || !Number.isInteger(n)) return NaN;
+    let r = 1;
+    for (let i = 2; i <= n; i++) r *= i;
+    return r;
+  }
+
+  function parseMathExpression(input) {
+    return input
+      .replace(/π/g, 'Math.PI')
+      .replace(/\be\b/g, 'Math.E')
+      .replace(/sin\(/g, 'trigSin(')
+      .replace(/cos\(/g, 'trigCos(')
+      .replace(/tan\(/g, 'trigTan(')
+      .replace(/abs\(/g, 'Math.abs(')
+      .replace(/sqrt\(/g, 'Math.sqrt(')
+      .replace(/log\(/g, 'Math.log10(')
+      .replace(/ln\(/g, 'Math.log(')
+      .replace(/\^/g, '**')
+      .replace(/(\d+)!/g, 'factorial($1)');
+  }
+
+  function append(v) { if (expr === 'ERROR') expr = ''; expr += v; displayEl.value = expr; }
+  function clearAll() { expr = ''; displayEl.value = '0'; exprLineEl.innerHTML = '&nbsp;'; }
+  function backspace() { expr = expr.slice(0, -1); displayEl.value = expr || '0'; }
+  function toggleSign() { if (!expr || expr === 'ERROR') return; expr = expr.startsWith('-') ? expr.slice(1) : '-' + expr; displayEl.value = expr; }
+  function calculate() {
+    if (!expr) return;
+    try {
+      const res = Function(
+        'factorial', 'trigSin', 'trigCos', 'trigTan',
+        '"use strict"; return (' + parseMathExpression(expr) + ')'
+      )(factorial, trigSin, trigCos, trigTan);
+      if (!isFinite(res) || isNaN(res)) throw new Error();
+      exprLineEl.textContent = `${expr} = [${angleMode}]`;
+      expr = String(Math.round(res * 1e10) / 1e10);
+      displayEl.value = expr;
+    } catch {
+      expr = 'ERROR';
+      displayEl.value = 'ERROR';
+    }
+  }
+
+  // --- СПИСОК ФУНКЦИЙ ---
+  function renderFnList() {
+    const list = document.getElementById('fnList');
+    list.innerHTML = '';
+    functions.forEach((f, idx) => {
+      const row = document.createElement('div');
+      row.className = 'fn-row';
+      const color = getFnColor(idx);
+      row.innerHTML = `
+        <span class="fn-dot" style="background:${color}"></span>
+        <span class="fn-label">f${idx + 1}(x)=</span>
+        <input class="graph-input" value="${f.expr.replace(/"/g, '&quot;')}" placeholder="например: sin(x)" />
+        ${functions.length > 1 ? `<button class="fn-remove" title="Удалить">×</button>` : ''}
+      `;
+      const input = row.querySelector('input');
+      input.addEventListener('input', (e) => {
+        f.expr = e.target.value;
+        drawGraph();
+      });
+      const rem = row.querySelector('.fn-remove');
+      if (rem) {
+        rem.addEventListener('click', () => {
+          functions = functions.filter(item => item.id !== f.id);
+          renderFnList();
+          drawGraph();
+        });
+      }
+      list.appendChild(row);
+    });
+  }
+
+  function addFunction(defaultExpr) {
+    if (functions.length >= 6) return;
+    functions.push({ id: nextFnId++, expr: defaultExpr });
+    renderFnList();
+    drawGraph();
+  }
+
+  function loadPreset(exprs) {
+    functions = exprs.map((ex, i) => ({ id: nextFnId + i, expr: ex }));
+    nextFnId += exprs.length;
+    resetGraph();
+    renderFnList();
+    drawGraph();
+  }
+
+  // --- ГРАФИК ---
+  function resizeCanvas() {
+    const rect = canvas.getBoundingClientRect();
+    if (rect.width === 0) return;
+    canvas.width = Math.round(rect.width);
+    canvas.height = Math.round(rect.height);
+  }
+  window.addEventListener('resize', () => {
+    if (currentMode === 'graph') {
+      resizeCanvas();
+      drawGraph();
+    }
+  });
+
+  function getCss(name) { return getComputedStyle(document.body).getPropertyValue(name).trim(); }
+  function resetGraph() { graphScale = 45; graphOffsetX = 0; graphOffsetY = 0; drawGraph(); }
+  function zoomGraph(factor, pivotX = canvas.width / 2, pivotY = canvas.height / 2) {
+    const worldX = (pivotX - canvas.width / 2) / graphScale + graphOffsetX;
+    const worldY = (canvas.height / 2 - pivotY) / graphScale + graphOffsetY;
+    graphScale = Math.min(400, Math.max(8, graphScale * factor));
+    graphOffsetX = worldX - (pivotX - canvas.width / 2) / graphScale;
+    graphOffsetY = worldY - (canvas.height / 2 - pivotY) / graphScale;
+    drawGraph();
+  }
+
+  function niceStep(raw) {
+    const pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    const norm = raw / pow;
+    if (norm < 1.5) return pow;
+    if (norm < 3.5) return 2 * pow;
+    if (norm < 7.5) return 5 * pow;
+    return 10 * pow;
+  }
+
+  function findRoots(fn, xMin, xMax) {
+    const roots = [];
+    const samples = 500;
+    const dx = (xMax - xMin) / samples;
+    let prevX = xMin, prevY;
+    try { prevY = fn(prevX); } catch { prevY = NaN; }
+
+    for (let i = 1; i <= samples; i++) {
+      const curX = xMin + i * dx;
+      let curY;
+      try { curY = fn(curX); } catch { curY = NaN; }
+
+      if (isFinite(prevY) && isFinite(curY) && prevY * curY <= 0 && Math.abs(prevY - curY) < 25) {
+        let a = prevX, b = curX, fa = prevY;
+        for (let k = 0; k < 22; k++) {
+          const mid = (a + b) / 2;
+          const fm = fn(mid);
+          if (!isFinite(fm)) break;
+          if (fa * fm <= 0) b = mid; else { a = mid; fa = fm; }
+        }
+        const root = (a + b) / 2;
+        if (!roots.some(r => Math.abs(r - root) < 0.06)) roots.push(root);
+      }
+      prevX = curX;
+      prevY = curY;
+    }
+    return roots;
+  }
+
+  function drawGraph() {
+    const w = canvas.width, h = canvas.height;
+    if (!w || !h) return;
+    const originX = w / 2 - graphOffsetX * graphScale;
+    const originY = h / 2 + graphOffsetY * graphScale;
+
+    document.getElementById('scaleLabel').textContent = `${Math.round(graphScale)} px/ед.`;
+
+    ctx.fillStyle = getCss('--graph-bg');
+    ctx.fillRect(0, 0, w, h);
+
+    const step = niceStep(70 / graphScale);
+    const xMin = (0 - originX) / graphScale;
+    const xMax = (w - originX) / graphScale;
+    const yMin = (originY - h) / graphScale;
+    const yMax = originY / graphScale;
+
+    // Сетка
+    ctx.strokeStyle = getCss('--graph-grid');
+    ctx.lineWidth = 1;
+    ctx.fillStyle = getCss('--graph-axis');
+    ctx.font = '11px Inter, sans-serif';
+
+    for (let x = Math.ceil(xMin / step) * step; x <= xMax; x += step) {
+      const px = originX + x * graphScale;
+      ctx.beginPath(); ctx.moveTo(px, 0); ctx.lineTo(px, h); ctx.stroke();
+      if (Math.abs(x) > step * 0.01) {
+        const ly = Math.min(h - 6, Math.max(15, originY + 14));
+        ctx.fillText(String(Number(x.toFixed(4))), px + 3, ly);
+      }
+    }
+    for (let y = Math.ceil(yMin / step) * step; y <= yMax; y += step) {
+      const py = originY - y * graphScale;
+      ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(w, py); ctx.stroke();
+      if (Math.abs(y) > step * 0.01) {
+        const lx = Math.min(w - 36, Math.max(5, originX + 5));
+        ctx.fillText(String(Number(y.toFixed(4))), lx, py - 4);
+      }
+    }
+
+    // Оси
+    ctx.strokeStyle = getCss('--graph-axis');
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0, originY); ctx.lineTo(w, originY);
+    ctx.moveTo(originX, 0); ctx.lineTo(originX, h);
+    ctx.stroke();
+
+    // Компиляция валидных функций
+    const compiled = [];
+    functions.forEach((f, idx) => {
+      const s = f.expr.trim();
+      if (!s) return;
+      try {
+        const rawFn = Function(
+          'x', 'factorial', 'trigSin', 'trigCos', 'trigTan',
+          '"use strict"; return (' + parseMathExpression(s) + ')'
+        );
+        const fn = (x) => rawFn(x, factorial, trigSin, trigCos, trigTan);
+        fn(0);
+        compiled.push({ idx, name: `f${idx + 1}`, fn, color: getFnColor(idx) });
+      } catch {}
+    });
+
+    // Кривые
+    const allRoots = [];
+    const zeroColor = getCss('--graph-zero');
+    compiled.forEach(item => {
+      ctx.strokeStyle = item.color;
+      ctx.lineWidth = 2.8;
+      ctx.beginPath();
+      let started = false;
+      for (let px = 0; px <= w; px += 1.5) {
+        const x = (px - originX) / graphScale;
+        let y;
+        try { y = item.fn(x); } catch { y = NaN; }
+        if (isFinite(y) && !isNaN(y)) {
+          const py = originY - y * graphScale;
+          if (py >= -h * 2 && py <= h * 3) {
+            if (!started) { ctx.moveTo(px, py); started = true; }
+            else ctx.lineTo(px, py);
+          } else started = false;
+        } else started = false;
+      }
+      ctx.stroke();
+
+      const roots = findRoots(item.fn, xMin, xMax);
+      roots.forEach(r => {
+        const px = originX + r * graphScale;
+        ctx.fillStyle = zeroColor;
+        ctx.beginPath();
+        ctx.arc(px, originY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+        allRoots.push(`${item.name}:${r.toFixed(2)}`);
+      });
+    });
+
+    document.getElementById('zerosList').textContent = allRoots.length
+      ? 'Нули: ' + allRoots.slice(0, 6).join(', ')
+      : 'Нули: —';
+
+    // Пересечения
+    const intersections = [];
+    for (let i = 0; i < compiled.length; i++) {
+      for (let j = i + 1; j < compiled.length; j++) {
+        const a = compiled[i], b = compiled[j];
+        const diffRoots = findRoots((x) => a.fn(x) - b.fn(x), xMin, xMax);
+        diffRoots.forEach(rx => {
+          const ry = a.fn(rx);
+          if (isFinite(ry)) {
+            intersections.push({ x: rx, y: ry, label: `${a.name}∩${b.name}` });
+          }
+        });
+      }
+    }
+
+    intersections.forEach(pt => {
+      const px = originX + pt.x * graphScale;
+      const py = originY - pt.y * graphScale;
+      ctx.save();
+      ctx.translate(px, py);
+      ctx.rotate(Math.PI / 4);
+      ctx.fillStyle = '#ffffff';
+      ctx.strokeStyle = '#000000';
+      ctx.lineWidth = 2;
+      ctx.fillRect(-5, -5, 10, 10);
+      ctx.strokeRect(-5, -5, 10, 10);
+      ctx.restore();
+    });
+
+    document.getElementById('interList').textContent = intersections.length
+      ? 'Пересечения: ' + intersections.slice(0, 4).map(p => `(${p.x.toFixed(2)}; ${p.y.toFixed(2)})`).join(' ')
+      : 'Пересечения: —';
+
+    // Инспектор точки
+    if (hoverPoint && compiled.length) {
+      let snapped = null;
+      let minDist = 18;
+      intersections.forEach(pt => {
+        const px = originX + pt.x * graphScale;
+        const py = originY - pt.y * graphScale;
+        const d = Math.hypot(hoverPoint.px - px, hoverPoint.py - py);
+        if (d < minDist) { minDist = d; snapped = { ...pt, px, py }; }
+      });
+
+      const hx = snapped ? snapped.x : (hoverPoint.px - originX) / graphScale;
+      const lineX = snapped ? snapped.px : hoverPoint.px;
+
+      ctx.strokeStyle = getCss('--graph-axis');
+      ctx.globalAlpha = 0.4;
+      ctx.setLineDash([4, 4]);
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(lineX, 0); ctx.lineTo(lineX, h); ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.globalAlpha = 1;
+
+      const infoParts = [];
+      if (snapped) {
+        ctx.fillStyle = '#fff';
+        ctx.strokeStyle = zeroColor;
+        ctx.lineWidth = 2.5;
+        ctx.beginPath(); ctx.arc(snapped.px, snapped.py, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        infoParts.push(`<span><b>${snapped.label}:</b> (${snapped.x.toFixed(2)}; ${snapped.y.toFixed(2)})</span>`);
+      } else {
+        infoParts.push(`<span>x = <b>${hx.toFixed(2)}</b></span>`);
+        compiled.forEach(item => {
+          let hy;
+          try { hy = item.fn(hx); } catch { hy = NaN; }
+          if (isFinite(hy)) {
+            const py = originY - hy * graphScale;
+            ctx.fillStyle = item.color;
+            ctx.strokeStyle = '#000';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath(); ctx.arc(lineX, py, 5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+            infoParts.push(`<span style="color:${item.color}">${item.name}=${hy.toFixed(2)}</span>`);
+          }
+        });
+      }
+      document.getElementById('hoverCoord').innerHTML = infoParts.join(' ');
+    }
+  }
+
+  // Мышь
+  canvas.addEventListener('wheel', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+    const py = (e.clientY - rect.top) * (canvas.height / rect.height);
+    zoomGraph(e.deltaY < 0 ? 1.18 : 1 / 1.18, px, py);
+  }, { passive: false });
+
+  canvas.addEventListener('mousedown', e => {
+    isDragging = true;
+    dragStartX = e.clientX; dragStartY = e.clientY;
+    startOffX = graphOffsetX; startOffY = graphOffsetY;
+  });
+
+  window.addEventListener('mousemove', e => {
+    const rect = canvas.getBoundingClientRect();
+    if (e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom) {
+      hoverPoint = {
+        px: (e.clientX - rect.left) * (canvas.width / rect.width),
+        py: (e.clientY - rect.top) * (canvas.height / rect.height)
+      };
+      if (currentMode === 'graph' && !isDragging) drawGraph();
+    }
+    if (!isDragging) return;
+    graphOffsetX = startOffX - (e.clientX - dragStartX) * (canvas.width / rect.width) / graphScale;
+    graphOffsetY = startOffY + (e.clientY - dragStartY) * (canvas.height / rect.height) / graphScale;
+    drawGraph();
+  });
+  window.addEventListener('mouseup', () => { isDragging = false; });
+
+  // Сенсорные экраны
+  canvas.addEventListener('touchstart', e => {
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches.length === 1) {
+      isDragging = true;
+      dragStartX = e.touches[0].clientX;
+      dragStartY = e.touches[0].clientY;
+      startOffX = graphOffsetX;
+      startOffY = graphOffsetY;
+      hoverPoint = {
+        px: (e.touches[0].clientX - rect.left) * (canvas.width / rect.width),
+        py: (e.touches[0].clientY - rect.top) * (canvas.height / rect.height)
+      };
+      drawGraph();
+    } else if (e.touches.length === 2) {
+      isDragging = false;
+      lastPinchDist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchmove', e => {
+    e.preventDefault();
+    const rect = canvas.getBoundingClientRect();
+    if (e.touches.length === 1 && isDragging) {
+      const tx = e.touches[0].clientX;
+      const ty = e.touches[0].clientY;
+      graphOffsetX = startOffX - (tx - dragStartX) * (canvas.width / rect.width) / graphScale;
+      graphOffsetY = startOffY + (ty - dragStartY) * (canvas.height / rect.height) / graphScale;
+      hoverPoint = {
+        px: (tx - rect.left) * (canvas.width / rect.width),
+        py: (ty - rect.top) * (canvas.height / rect.height)
+      };
+      drawGraph();
+    } else if (e.touches.length === 2) {
+      const dist = Math.hypot(
+        e.touches[0].clientX - e.touches[1].clientX,
+        e.touches[0].clientY - e.touches[1].clientY
+      );
+      if (lastPinchDist) {
+        const midX = ((e.touches[0].clientX + e.touches[1].clientX) / 2 - rect.left) * (canvas.width / rect.width);
+        const midY = ((e.touches[0].clientY + e.touches[1].clientY) / 2 - rect.top) * (canvas.height / rect.height);
+        zoomGraph(dist / lastPinchDist, midX, midY);
+      }
+      lastPinchDist = dist;
+    }
+  }, { passive: false });
+
+  canvas.addEventListener('touchend', () => {
+    isDragging = false;
+    lastPinchDist = null;
+  });
+
+  // --- ПРОГРАММИСТСКИЙ ---
+  function setProgBase(b) {
+    progBase = b;
+    document.querySelectorAll('.base-row').forEach(r => r.classList.remove('active-base'));
+    document.getElementById('row-' + b).classList.add('active-base');
+    updateProgUI();
+  }
+  function updateProgUI() {
+    document.querySelectorAll('#progKeypad button[data-digit]').forEach(btn => {
+      btn.classList.toggle('btn-disabled', Number(btn.dataset.digit) >= progBase);
+    });
+    const v = Math.trunc(progValue) | 0;
+    document.getElementById('val-hex').textContent = (v >>> 0).toString(16).toUpperCase();
+    document.getElementById('val-dec').textContent = v.toString(10);
+    document.getElementById('val-oct').textContent = (v >>> 0).toString(8);
+    document.getElementById('val-bin').textContent = (v >>> 0).toString(2);
+    displayEl.value = progBase === 10 ? v.toString(10) : (v >>> 0).toString(progBase).toUpperCase();
+    exprLineEl.textContent = progPendingOp ? `${progStoredVal} ${progPendingOp}` : `BASE ${progBase}`;
+  }
+  function progAppend(ch) {
+    if (progResetNext) { progValue = 0; progResetNext = false; }
+    const cur = progValue === 0 ? '' : (progBase === 10 ? progValue.toString(10) : (progValue >>> 0).toString(progBase));
+    const parsed = parseInt(cur + ch, progBase);
+    if (!isNaN(parsed)) progValue = parsed | 0;
+    updateProgUI();
+  }
+  function progClear() { progValue = 0; progStoredVal = null; progPendingOp = null; progResetNext = false; updateProgUI(); }
+  function progBackspace() {
+    const s = (progBase === 10 ? progValue.toString(10) : (progValue >>> 0).toString(progBase)).slice(0, -1);
+    progValue = s ? (parseInt(s, progBase) | 0) : 0;
+    updateProgUI();
+  }
+  function progBitOp(op) {
+    if (op === 'NOT') { progValue = ~progValue; updateProgUI(); return; }
+    progStoredVal = progValue; progPendingOp = op; progResetNext = true; updateProgUI();
+  }
+  function progEval() {
+    if (!progPendingOp || progStoredVal === null) return;
+    const ops = {
+      AND: (a, b) => a & b, OR: (a, b) => a | b, XOR: (a, b) => a ^ b,
+      '<<': (a, b) => a << b, '>>': (a, b) => a >> b
+    };
+    progValue = ops[progPendingOp](progStoredVal, progValue);
+    progPendingOp = null; progStoredVal = null; progResetNext = true;
+    updateProgUI();
+  }
+</script>
+</body>
+</html>
+
